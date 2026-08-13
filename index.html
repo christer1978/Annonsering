@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christer Englund — Annonser som säljer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #1f2421;
+    --bg-2: #262d28;
+    --surface: #2c352e;
+    --cream: #ede6d6;
+    --cream-dim: #c9c2b0;
+    --gold: #c99a3f;
+    --gold-bright: #e0b95a;
+    --rust: #b5563c;
+    --line: rgba(237,230,214,0.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+  a{color:inherit;}
+
+  /* ---- Nav ---- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(31,36,33,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{display:flex; align-items:center; justify-content:space-between; padding:18px 24px;}
+  .brand{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--gold-bright);
+  }
+  .navlinks{display:flex; gap:28px; font-size:14px;}
+  .navlinks a{text-decoration:none; color:var(--cream-dim); transition:color .2s;}
+  .navlinks a:hover{color:var(--gold-bright);}
+
+  /* ---- Hero ---- */
+  .hero{
+    padding:88px 24px 64px;
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:48px; align-items:center;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:18px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--gold);}
+  h1{
+    font-family:'Fraunces', serif; font-weight:600; font-optical-sizing:auto;
+    font-size:clamp(34px, 5vw, 54px); line-height:1.08; letter-spacing:-0.01em;
+    color:var(--cream); margin-bottom:22px;
+  }
+  h1 em{font-style:italic; font-weight:500; color:var(--gold-bright);}
+  .hero p.lead{font-size:17px; color:var(--cream-dim); max-width:46ch; margin-bottom:32px;}
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 22px; border-radius:3px; font-size:14.5px; font-weight:500;
+    text-decoration:none; transition:transform .18s ease, background .18s ease;
+    border:1px solid transparent;
+  }
+  .btn-primary{background:var(--gold); color:#1f2421; font-weight:600;}
+  .btn-primary:hover{background:var(--gold-bright); transform:translateY(-1px);}
+  .btn-ghost{border-color:var(--line); color:var(--cream);}
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold-bright);}
+
+  /* ---- Signature tag element ---- */
+  .tag-stage{position:relative; height:340px; display:flex; align-items:center; justify-content:center;}
+  .tag{
+    position:relative;
+    width:230px; background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:6px 6px 6px 20px;
+    padding:22px 20px 24px;
+    box-shadow:0 22px 40px -14px rgba(0,0,0,0.55);
+    transform:rotate(-6deg);
+  }
+  .tag::before{
+    content:""; position:absolute; top:16px; left:16px;
+    width:11px; height:11px; border-radius:50%;
+    background:var(--bg); border:1px solid var(--line);
+  }
+  .tag .hole-string{
+    position:absolute; top:-46px; left:22px;
+    width:2px; height:46px; background:var(--line);
+  }
+  .tag .kicker{
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:0.1em;
+    color:var(--rust); text-transform:uppercase; margin-bottom:8px;
+  }
+  .tag .before-text{
+    font-size:13px; color:var(--cream-dim); font-style:italic; margin-bottom:14px;
+    border-bottom:1px dashed var(--line); padding-bottom:14px;
+  }
+  .tag .after-title{
+    font-family:'Fraunces', serif; font-size:17px; font-weight:600; color:var(--cream); margin-bottom:6px;
+  }
+  .tag .after-text{font-size:12.5px; color:var(--cream-dim); margin-bottom:12px;}
+  .tag .price{
+    font-family:'IBM Plex Mono', monospace; font-size:20px; color:var(--gold-bright); font-weight:600;
+  }
+  .tag-2{
+    position:absolute; width:150px; padding:16px 16px 18px;
+    background:var(--bg-2); border:1px solid var(--line); border-radius:6px 6px 6px 16px;
+    top:14px; right:0; transform:rotate(8deg);
+    box-shadow:0 16px 30px -14px rgba(0,0,0,0.5);
+  }
+  .tag-2 .kicker{font-family:'IBM Plex Mono', monospace; font-size:9.5px; color:var(--gold); letter-spacing:0.08em; margin-bottom:6px;}
+  .tag-2 .stars{color:var(--gold-bright); font-size:12px; letter-spacing:2px;}
+  .tag-2 .num{font-family:'Fraunces', serif; font-size:26px; font-weight:600; color:var(--cream); margin-top:4px;}
+  .tag-2 .sub{font-size:10.5px; color:var(--cream-dim); margin-top:2px;}
+
+  /* ---- Sections ---- */
+  section{padding:64px 24px;}
+  .section-head{margin-bottom:40px;}
+  .section-head .eyebrow{margin-bottom:12px;}
+  .section-head h2{
+    font-family:'Fraunces', serif; font-weight:600; font-size:clamp(26px,3.4vw,36px);
+    color:var(--cream);
+  }
+
+  .divider{border:none; border-top:1px solid var(--line); margin:0;}
+
+  /* about */
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px;}
+  .stat-row{display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:8px;}
+  .stat{background:var(--surface); border:1px solid var(--line); border-radius:4px; padding:20px;}
+  .stat .num{font-family:'Fraunces', serif; font-size:30px; color:var(--gold-bright); font-weight:600;}
+  .stat .label{font-size:12.5px; color:var(--cream-dim); margin-top:4px; font-family:'IBM Plex Mono', monospace; letter-spacing:0.03em;}
+  .about-grid p{color:var(--cream-dim); font-size:15.5px;}
+  .about-grid p + p{margin-top:14px;}
+
+  /* how it works */
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .step{border-left:1px solid var(--gold); padding-left:18px;}
+  .step .stepnum{font-family:'IBM Plex Mono', monospace; color:var(--gold); font-size:13px; margin-bottom:10px;}
+  .step h3{font-family:'Fraunces', serif; font-size:19px; font-weight:600; margin-bottom:8px; color:var(--cream);}
+  .step p{font-size:14.5px; color:var(--cream-dim);}
+
+  /* pilot offer */
+  .offer{
+    background:var(--surface); border:1px solid var(--line); border-radius:8px;
+    padding:44px; display:grid; grid-template-columns:1fr auto; gap:32px; align-items:center;
+  }
+  .offer h2{font-family:'Fraunces', serif; font-size:clamp(24px,3vw,30px); color:var(--cream); margin-bottom:10px;}
+  .offer p{color:var(--cream-dim); font-size:15px; max-width:52ch;}
+  .offer .badge{
+    font-family:'IBM Plex Mono', monospace; font-size:44px; font-weight:600; color:var(--gold-bright);
+    text-align:center; line-height:1;
+  }
+  .offer .badge .small{display:block; font-size:12px; color:var(--cream-dim); font-family:'Work Sans',sans-serif; margin-top:8px; letter-spacing:0.04em;}
+
+  /* contact / footer */
+  footer{padding:64px 24px 48px; border-top:1px solid var(--line);}
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-bottom:40px;}
+  .contact-list{list-style:none; display:flex; flex-direction:column; gap:14px;}
+  .contact-list a{text-decoration:none; font-size:15.5px; display:flex; align-items:center; gap:10px; color:var(--cream); transition:color .18s;}
+  .contact-list a:hover{color:var(--gold-bright);}
+  .contact-list .k{
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:var(--gold); letter-spacing:0.08em;
+    width:64px; flex-shrink:0; text-transform:uppercase;
+  }
+  .foot-bottom{font-size:12.5px; color:var(--cream-dim); font-family:'IBM Plex Mono', monospace;}
+
+  @media (max-width: 760px){
+    .hero{grid-template-columns:1fr; padding-top:56px;}
+    .tag-stage{height:260px; margin-top:8px;}
+    .about-grid{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr; gap:28px;}
+    .offer{grid-template-columns:1fr; text-align:left; padding:32px;}
+    .offer .badge{text-align:left;}
+    .contact-grid{grid-template-columns:1fr; gap:28px;}
+    .navlinks{display:none;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .btn{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand">C. Englund</div>
+    <div class="navlinks">
+      <a href="#om">Om mig</a>
+      <a href="#tjansten">Tjänsten</a>
+      <a href="#pilot">Piloterbjudande</a>
+      <a href="#kontakt">Kontakt</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero wrap">
+  <div>
+    <div class="eyebrow">Annonstext &amp; publicering</div>
+    <h1>Bilder in.<br><em>Säljande annonser</em> ut.</h1>
+    <p class="lead">Jag skriver sökordsoptimerade, säljande annonser utifrån era produktbilder — anpassade för just den plattform ni använder. Byggt på flera års egen erfarenhet av att sälja online.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#pilot">Se piloterbjudandet</a>
+      <a class="btn btn-ghost" href="https://www.vinted.se/member/305131489-kippe78" target="_blank" rel="noopener">Mitt Vinted-konto ↗</a>
+    </div>
+  </div>
+  <div class="tag-stage">
+    <div class="tag-2">
+      <div class="kicker">Vinted · omdömen</div>
+      <div class="stars">★★★★★</div>
+      <div class="num">300+</div>
+      <div class="sub">perfekta omdömen</div>
+    </div>
+    <div class="tag">
+      <div class="hole-string"></div>
+      <div class="kicker">Före</div>
+      <div class="before-text">"stol, bra skick, säljes"</div>
+      <div class="after-title">Skandinavisk pinnstol i ek, 1960-tal</div>
+      <div class="after-text">Klassisk design, fint patinerad — perfekt till köksbordet eller som accentstol.</div>
+      <div class="price">450 kr</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="om" class="wrap">
+  <div class="section-head">
+    <div class="eyebrow">Om mig</div>
+    <h2>Erfarenheten sitter i fingrarna</h2>
+  </div>
+  <div class="about-grid">
+    <div>
+      <p>Jag heter Christer Englund och har flera års erfarenhet av försäljning online. Genom åren har jag förfinat processen med hjälp av AI — från att snabbt identifiera vad ett objekt faktiskt är värt, till att formulera annonstexter som får köpare att stanna upp och klicka.</p>
+      <p>Idag driver jag ett eget Vinted-konto med över 200 produkter till salu, och resultatet talar för sig själv i mina omdömen. Nu erbjuder jag samma process till företag som vill sälja mer — utan att lägga tid på annonsskrivandet själva.</p>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="num">200+</div><div class="label">Produkter till salu</div></div>
+      <div class="stat"><div class="num">300+</div><div class="label">Perfekta omdömen</div></div>
+      <div class="stat"><div class="num">Flera år</div><div class="label">Erfarenhet av onlineförsäljning</div></div>
+      <div class="stat"><div class="num">AI</div><div class="label">Effektiviserad process</div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="tjansten" class="wrap">
+  <div class="section-head">
+    <div class="eyebrow">Så funkar det</div>
+    <h2>Från foto till publicerad annons</h2>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="stepnum">01</div>
+      <h3>Ni skickar bilder</h3>
+      <p>Fota det ni vill sälja och skicka över till mig — inget mer förarbete behövs från er sida.</p>
+    </div>
+    <div class="step">
+      <div class="stepnum">02</div>
+      <h3>Jag skapar annonsen</h3>
+      <p>Objektet identifieras, värdet bedöms och en säljande, sökordsanpassad text skrivs — formaterad för er valda plattform.</p>
+    </div>
+    <div class="step">
+      <div class="stepnum">03</div>
+      <h3>Ni publicerar</h3>
+      <p>Ni får en färdig annons redo att läggas upp på Blocket, Tradera, Facebook Marketplace eller där ni säljer idag.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="pilot" class="wrap">
+  <div class="offer">
+    <div>
+      <h2>Piloterbjudande — helt kostnadsfritt</h2>
+      <p>Som en av mina första kunder får ni 10 annonser skrivna helt gratis, utan förbehåll och utan bindning. Ni ser resultatet innan ni bestämmer er för något.</p>
+    </div>
+    <div class="badge">10<span class="small">gratis annonser</span></div>
+  </div>
+</section>
+
+<footer id="kontakt">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <div class="eyebrow">Kontakt</div>
+        <h2 style="font-family:'Fraunces',serif; font-size:26px; color:var(--cream); margin-top:6px;">Hör av dig</h2>
+      </div>
+      <ul class="contact-list">
+        <li><a href="mailto:christerenglund215@gmail.com"><span class="k">E-post</span> christerenglund215@gmail.com</a></li>
+        <li><a href="tel:+46720387088"><span class="k">Telefon</span> 072-038 70 88</a></li>
+        <li><a href="https://www.vinted.se/member/305131489-kippe78" target="_blank" rel="noopener"><span class="k">Vinted</span> kippe78 ↗</a></li>
+      </ul>
+    </div>
+    <div class="wrap" style="padding:0;">
+      <hr class="divider" style="margin-bottom:20px;">
+      <div class="foot-bottom">Christer Englund — Annonstjänst</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
